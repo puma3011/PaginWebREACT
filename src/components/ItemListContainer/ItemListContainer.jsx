@@ -1,29 +1,25 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ItemList } from "../ItemList/ItemList";
+import { useParams } from "react-router-dom";
+import { getProducts } from "../../services/products.js";
+import "./ItemListContainer.css";
 
-export const ItemListContainer = () => {
-const [products, setProducts] =useState([]);
+export const ItemListContainer = ({ titulo }) => {
+  const [products, setProducts] = useState([]);
+  const { categoria } = useParams();
 
-useEffect(()=>{
-    fetch("/data/products.json")
-    .then((res) => {
-        if (!res.ok){
-            throw new Error("Hubo un problema al buscar productos");
-        }
-        return res.json();
-    })
-    .then((data) => {
-        setProducts(data);
-    })
-    .catch((err) => {
+  useEffect(() => {
+    getProducts(categoria)
+      .then((data) => setProducts(data))
+      .catch((err) => {
         console.log(err);
-    });
-}, []);
+      });
+  }, [categoria]);
 
   return (
-    <section>
-      <h1>Bienvenida</h1>
-      <ItemList list={products} />
+    <section className="item-list-container">
+      <h1>{titulo}</h1>
+      <ItemList lista={products} />
     </section>
   );
 };

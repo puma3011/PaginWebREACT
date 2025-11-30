@@ -1,10 +1,10 @@
+import React from "react";
 import { Link } from "react-router-dom";
-import { useCartContext } from "../../context/CartContext/useCartContext";
-import "./Nav.css"
+import { useCartContext } from "../../Context/CartContext/useCartContext";
+import "./Nav.css";
 
 export const Nav = () => {
-    const { getTotalItems } = useCartContext();
-
+  const { getTotalItems } = useCartContext();
   return (
     <nav>
       <ul>
@@ -12,16 +12,17 @@ export const Nav = () => {
           <Link to={"/"}>Home</Link>
         </li>
         <li>
-          <Link to={"/category/dulce"}>Dulce</Link>
+          <Link to={"/categoria/salado"}>Salado</Link>
         </li>
         <li>
-          <Link to={"/category/salado"}>Salado</Link>
+          <Link to={"/categoria/dulce"}>Dulce</Link>
         </li>
         <li>
-            <Link>Carrito</Link>
-            {getTotalItems() > 0 && (
-                <span className="in-cart">{getTotalItems()}</span>
-            )}
+          <Link to="/carrito">Carrito</Link>
+
+          {getTotalItems() > 0 && (
+            <span className="in-cart">{getTotalItems()}</span>
+          )}
         </li>
       </ul>
     </nav>

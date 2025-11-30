@@ -11,12 +11,26 @@ export const CartProvider = ({ children }) => {
 
   const addItem = (item) => {
     if (exists(item.id)) {
-      alert("El producto ya existe en el carrito");
-      return;
-    }
+      const updatedCart = cart.map((prod) => {
+        if (prod.id === item.id) {
+          return { ...prod, quantity: prod.quantity + item.quantity };
+        } else {
+          return prod;
+        }
+      });
+      setCart(updatedCart);
+      alert(`Actualizando cantidad de ${item.nombre} en el carrito`);
+    } else {
+      setCart([...cart, item]);
 
-    setCart([...cart, item]);
-    alert(`${item.name} agregado`);
+      alert(`Agregando ${item.nombre} al carrito`);
+    }
+  };
+
+  const deleteItem = (id) => {
+    const filtered = cart.filter((p) => p.id !== id);
+    setCart(filtered);
+    alert(`Eliminando producto del carrito`);
   };
 
   const clearCart = () => {
@@ -24,8 +38,24 @@ export const CartProvider = ({ children }) => {
   };
 
   const getTotalItems = () => {
-    if (cart.length) {
-      return cart.length;
+    const getTotalItems = cart.reduce((acc, p) => acc + p.quantity, 0);
+    return getTotalItems;
+  };
+
+  const total = () => {
+    const total = cart.reduce(
+      (acc, prod) => acc + Number(prod.price) * Number(prod.quantity),
+      0
+    );
+
+    return Math.round(total * 100) / 100;
+  };
+
+  const checkout = () => {
+    const ok = confirm("Desea finalizar la compra?");
+    if (ok) {
+      alert("Gracias por su compra");
+      clearCart();
     }
   };
 
@@ -34,9 +64,10 @@ export const CartProvider = ({ children }) => {
     addItem,
     clearCart,
     getTotalItems,
+    deleteItem,
+    total,
+    checkout,
   };
 
-  return (
-    <CartContext.Provider value={values}>{children}</CartContext.Provider>
-  );
+  return <CartContext.Provider value={values}>{children}</CartContext.Provider>;
 };
