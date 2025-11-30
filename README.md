@@ -18,4 +18,4 @@ Esta aplicación web fue creada para practicar los conocimientos adquiridos dura
 - React Router para navegación entre páginas
 - Consumo de APIs
 
-Link: https://webpracticareact.netlify.app/
+Link: https://webreact2025.netlify.app/
